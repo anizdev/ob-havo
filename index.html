@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ob-havo Ma'lumotnomasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e5799, #207cca, #2989d8, #1e5799);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        .search-container {
+            padding: 25px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        #city-input {
+            flex: 1;
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        #city-input:focus {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+        
+        #city-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        #search-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            background: #3498db;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        #search-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .weather-display {
+            padding: 30px;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .location {
+            margin-bottom: 20px;
+        }
+        
+        .location h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .location p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .temperature {
+            font-size: 5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .weather-icon {
+            font-size: 5rem;
+            margin: 20px 0;
+            filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.3));
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .weather-description {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-transform: capitalize;
+        }
+        
+        .weather-details {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+            width: 100%;
+        }
+        
+        .detail-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .detail-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .detail-card i {
+            font-size: 2rem;
+            color: #3498db;
+        }
+        
+        .detail-card .value {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .detail-card .label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        .forecast {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .forecast-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+            min-width: 120px;
+            text-align: center;
+            flex: 1;
+            transition: all 0.3s;
+        }
+        
+        .forecast-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .forecast-day {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .forecast-icon {
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+        
+        .forecast-temp {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .error-message {
+            padding: 30px;
+            text-align: center;
+            background: rgba(231, 76, 60, 0.2);
+            border-radius: 15px;
+            margin: 20px;
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .error-message i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #e74c3c;
+        }
+        
+        .error-message h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #e74c3c;
+        }
+        
+        .error-message p {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .loading {
+            padding: 50px;
+            text-align: center;
+        }
+        
+        .loading i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .api-info {
+            background: rgba(46, 204, 113, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .temperature {
+                font-size: 4rem;
+            }
+            
+            .weather-details {
+                gap: 15px;
+            }
+            
+            .detail-card {
+                min-width: 120px;
+                padding: 15px;
+            }
+            
+            .forecast {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cloud-sun"></i> Ob-havo Ma'lumotnomasi</h1>
+            <p>Shahar nomini kiriting va ob-havoni ko'ring</p>
+        </header>
+        
+        <div class="search-container">
+            <input type="text" id="city-input" placeholder="Shahar nomini kiriting (masalan, Toshkent)" value="Toshkent">
+            <button id="search-btn"><i class="fas fa-search"></i> Qidirish</button>
+        </div>
+        
+        <div class="weather-display" id="weather-display">
+            <div class="loading">
+                <i class="fas fa-spinner"></i>
+                <p>Ob-havo ma'lumotlari yuklanmoqda...</p>
+            </div>
+        </div>
+        
+        <div class="forecast" id="forecast">
+            <!-- 5 kunlik ob-havo bashorati -->
+        </div>
+        
+        <footer>
+            <p>Ob-havo ma'lumotlari</p>
+            <p>&copy; 2023 Ob-havo Ma'lumot nomasi</p>
+            <p>yaratuvchi: Xazratqulov Anisjon</p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM elementlari
+        const cityInput = document.getElementById('city-input');
+        const searchBtn = document.getElementById('search-btn');
+        const weatherDisplay = document.getElementById('weather-display');
+        const forecastContainer = document.getElementById('forecast');
+        
+        // API kalit (faqat demo maqsadida, real loyihada buni server tomondan himoya qilish kerak)
+        const API_KEY = '2eb1b0012295c54a10ee5d7bd6152a4f';
+        
+        // Shahar nomi bilan ob-havo ma'lumotlarini olish
+        async function getWeatherData(city) {
+            // Yuklanish animatsiyasi
+            weatherDisplay.innerHTML = `
+                <div class="loading">
+                    <i class="fas fa-spinner"></i>
+                    <p>Ob-havo ma'lumotlari yuklanmoqda...</p>
+                </div>
+            `;
+            
+            try {
+                // Hozirgi ob-havo ma'lumotlari
+                const currentWeatherResponse = await fetch(
+                    `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${API_KEY}&lang=uz`
+                );
+                
+                if (!currentWeatherResponse.ok) {
+                    const errorData = await currentWeatherResponse.json();
+                    throw new Error(errorData.message || 'Shahar topilmadi');
+                }
+                
+                const currentData = await currentWeatherResponse.json();
+                
+                // 5 kunlik ob-havo bashorati
+                const forecastResponse = await fetch(
+                    `https://api.openweathermap.org/data/2.5/forecast?q=${city}&units=metric&appid=${API_KEY}&lang=uz`
+                );
+                
+                if (!forecastResponse.ok) {
+                    throw new Error('Bashorat ma\'lumotlarini olishda xatolik');
+                }
+                
+                const forecastData = await forecastResponse.json();
+                
+                // Ma'lumotlarni ekranga chiqarish
+                displayWeather(currentData);
+                displayForecast(forecastData);
+                
+            } catch (error) {
+                // Xatolikni ko'rsatish
+                showError(error.message);
+            }
+        }
+        
+        // Hozirgi ob-havo ma'lumotlarini ekranga chiqarish
+        function displayWeather(data) {
+            const weatherIcon = getWeatherIcon(data.weather[0].id);
+            const date = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            const formattedDate = date.toLocaleDateString('uz-UZ', options);
+            
+            weatherDisplay.innerHTML = `
+                <div class="location">
+                    <h2>${data.name}, ${data.sys.country}</h2>
+                    <p>${formattedDate}</p>
+                </div>
+                
+                <div class="temperature">${Math.round(data.main.temp)}°C</div>
+                
+                <div class="weather-icon">${weatherIcon}</div>
+                
+                <div class="weather-description">${data.weather[0].description}</div>
+                
+                <div class="weather-details">
+                    <div class="detail-card">
+                        <i class="fas fa-temperature-high"></i>
+                        <div class="value">${Math.round(data.main.feels_like)}°C</div>
+                        <div class="label">His etiladi</div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <i class="fas fa-tint"></i>
+                        <div class="value">${data.main.humidity}%</div>
+                        <div class="label">Namlik</div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <i class="fas fa-wind"></i>
+                        <div class="value">${data.wind.speed} m/s</div>
+                        <div class="label">Shamol</div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <i class="fas fa-compress-alt"></i>
+                        <div class="value">${data.main.pressure} hPa</div>
+                        <div class="label">Bosim</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // 5 kunlik ob-havo bashoratini ekranga chiqarish
+        function displayForecast(data) {
+            // Kunlik prognozni guruhlash
+            const dailyForecast = {};
+            data.list.forEach(item => {
+                const date = new Date(item.dt * 1000);
+                const day = date.toLocaleDateString('uz-UZ', { weekday: 'short' });
+                
+                if (!dailyForecast[day]) {
+                    dailyForecast[day] = item;
+                }
+            });
+            
+            // Faqat keyingi 5 kunni olish
+            const forecastDays = Object.keys(dailyForecast).slice(0, 5);
+            
+            forecastContainer.innerHTML = forecastDays.map(day => {
+                const forecast = dailyForecast[day];
+                const icon = getWeatherIcon(forecast.weather[0].id);
+                
+                return `
+                    <div class="forecast-item">
+                        <div class="forecast-day">${day}</div>
+                        <div class="forecast-icon">${icon}</div>
+                        <div class="forecast-temp">${Math.round(forecast.main.temp)}°C</div>
+                        <div class="weather-description">${forecast.weather[0].description}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Ob-havo holatiga qarab tegishli ikonni qaytarish
+        function getWeatherIcon(weatherId) {
+            if (weatherId >= 200 && weatherId < 300) {
+                return '<i class="fas fa-bolt"></i>'; // chaqmoq
+            } else if (weatherId >= 300 && weatherId < 400) {
+                return '<i class="fas fa-cloud-rain"></i>'; // yomg'ir
+            } else if (weatherId >= 500 && weatherId < 600) {
+                return '<i class="fas fa-cloud-showers-heavy"></i>'; // kuchli yomg'ir
+            } else if (weatherId >= 600 && weatherId < 700) {
+                return '<i class="fas fa-snowflake"></i>'; // qor
+            } else if (weatherId >= 700 && weatherId < 800) {
+                return '<i class="fas fa-smog"></i>'; // tuman
+            } else if (weatherId === 800) {
+                return '<i class="fas fa-sun"></i>'; // ochiq quyosh
+            } else if (weatherId > 800) {
+                return '<i class="fas fa-cloud"></i>'; // bulutli
+            } else {
+                return '<i class="fas fa-cloud-sun"></i>'; // standart
+            }
+        }
+        
+        // Xatolikni ko'rsatish
+        function showError(message) {
+            weatherDisplay.innerHTML = `
+                <div class="error-message">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h2>Xatolik yuz berdi!</h2>
+                    <p>${message}</p>
+                    <p>Iltimos, boshqa shahar nomini kiriting.</p>
+                </div>
+            `;
+            forecastContainer.innerHTML = '';
+        }
+        
+        // Dasturni ishga tushirish
+        function initApp() {
+            // Tugmani bosganda qidirish
+            searchBtn.addEventListener('click', () => {
+                const city = cityInput.value.trim();
+                if (city) {
+                    getWeatherData(city);
+                }
+            });
+            
+            // Enter tugmasini bosganda ham ishlashi
+            cityInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const city = cityInput.value.trim();
+                    if (city) {
+                        getWeatherData(city);
+                    }
+                }
+            });
+            
+            // Dastur boshlanganda Toshkent ob-havosini ko'rsatish
+            getWeatherData('Tashkent');
+        }
+        
+        // Dasturni boshlash
+        initApp();
+    </script>
+</body>
+</html>
